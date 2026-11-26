@@ -1,10 +1,9 @@
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production
-COPY package.json ./
+COPY app.zip /tmp/app.zip
+RUN unzip -q /tmp/app.zip -d /app && rm /tmp/app.zip
 RUN npm install --omit=dev --no-audit --no-fund
-COPY src ./src
-COPY public ./public
 RUN mkdir -p /app/data/uploads && chown -R node:node /app
 USER node
 EXPOSE 3000
